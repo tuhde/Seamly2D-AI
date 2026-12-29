@@ -14,6 +14,27 @@ The connection uses the Model Context Protocol (MCP). Seamly2D runs a small MCP 
 connects to it. Nothing is sent anywhere by Seamly2D itself: what Claude sees is what its tools return (object names,
 positions, formulas, screenshots), and that goes to whichever Claude client you connected.
 
+## Installing a release
+
+Releases are built by the workflow in `.github/workflows/release.yml` from the `feature/ai-integration` branch of
+`tuhde/Seamly2D` (Seamly2D with the MCP server, the MCP panel and, on Linux, the Claude shell panel):
+
+| Platform | File | Claude shell panel |
+|---|---|---|
+| Debian 13 / Raspberry Pi OS (amd64, arm64), Ubuntu 26.04 | `seamly2d-ai_<version>_<distribution>_<arch>.deb` | yes |
+| Linux, any recent distribution (x86_64) | `Seamly2D-AI-<version>-x86_64.AppImage` | no (QTermWidget for Qt 6 is not on the old build system) |
+| macOS | `Seamly2D-AI-<version>-macos.zip` (not signed or notarized) | no (Linux only) |
+| Windows x64 | `Seamly2D-AI-<version>-windows-x64-setup.exe` (not signed) | no (Linux only) |
+
+The .deb conflicts with the distribution's `seamly2d` package. Every package is smoke-tested in the workflow
+(`packaging/smoke_test.sh`: the program starts, the MCP server answers, the tools are listed, a wrong token is refused);
+on macOS and Windows the build is not run.
+
+**To release:** push a tag with the four-part Seamly2D version, for example `git tag v2026.12.29.1930 && git push
+origin v2026.12.29.1930`. The workflow builds and tests everything and then publishes the files with a `SHA256SUMS`
+list. **Run it without publishing:** Actions > Release > Run workflow (the `source_ref` input chooses another branch or
+commit of `tuhde/Seamly2D`); the packages are then the run's artifacts. Not built: Flatpak.
+
 ## Safety model
 
 - **Off by default.** Nothing listens until you switch it on in **View > MCP Config and Log**.

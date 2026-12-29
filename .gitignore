@@ -1,2 +1,5 @@
 build/
 .stage.*
+build-*/
+dist/
+seamly2d/
