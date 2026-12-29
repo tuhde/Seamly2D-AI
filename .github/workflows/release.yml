@@ -64,9 +64,9 @@ jobs:
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
           git config --global --add safe.directory "$GITHUB_WORKSPACE/seamly2d"
           mkdir build && cd build
-          qmake6 ../seamly2d/Seamly2D.pro CONFIG+=release CONFIG+=with_mcp 2>&1 | tee qmake.log
-          grep -q 'Claude shell panel: enabled' qmake.log
+          qmake6 ../seamly2d/Seamly2D.pro CONFIG+=release CONFIG+=with_mcp
           make -j"$(nproc)"
+          strings src/app/seamly2d/bin/seamly2d | grep -q 'Claude shell' # built with the shell panel (QTermWidget)
           xvfb-run -a make check
           xvfb-run -a sh ../packaging/smoke_test.sh src/app/seamly2d/bin/seamly2d
 
