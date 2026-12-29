@@ -61,7 +61,8 @@ jobs:
           persist-credentials: false
       - name: Build and test
         run: |
-          git config --global --add safe.directory "$GITHUB_WORKSPACE" --add safe.directory "$GITHUB_WORKSPACE/seamly2d"
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git config --global --add safe.directory "$GITHUB_WORKSPACE/seamly2d"
           mkdir build && cd build
           qmake6 ../seamly2d/Seamly2D.pro CONFIG+=release CONFIG+=with_mcp
           make -j"$(nproc)"
@@ -100,7 +101,8 @@ jobs:
           VERSION: ${{ needs.version.outputs.version }}
           SUFFIX: ${{ matrix.suffix }}
         run: |
-          git config --global --add safe.directory "$GITHUB_WORKSPACE" --add safe.directory "$GITHUB_WORKSPACE/seamly2d"
+          git config --global --add safe.directory "$GITHUB_WORKSPACE"
+          git config --global --add safe.directory "$GITHUB_WORKSPACE/seamly2d"
           packaging/deb/build-deb.sh
       - name: Install and try the package
         run: |
