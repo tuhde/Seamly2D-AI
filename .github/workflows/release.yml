@@ -76,9 +76,9 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - { image: 'debian:trixie', suffix: debian13, runner: ubuntu-24.04 }
-          - { image: 'debian:trixie', suffix: debian13, runner: ubuntu-24.04-arm } # Raspberry Pi OS
-          - { image: 'ubuntu:26.04', suffix: ubuntu26.04, runner: ubuntu-24.04 }
+          - { image: 'debian:trixie', suffix: debian13, arch: amd64, runner: ubuntu-24.04 }
+          - { image: 'debian:trixie', suffix: debian13, arch: arm64, runner: ubuntu-24.04-arm } # Raspberry Pi OS
+          - { image: 'ubuntu:26.04', suffix: ubuntu26.04, arch: amd64, runner: ubuntu-24.04 }
     runs-on: ${{ matrix.runner }}
     container: ${{ matrix.image }}
     steps:
@@ -111,7 +111,7 @@ jobs:
           xvfb-run -a sh packaging/smoke_test.sh /usr/bin/seamly2d
       - uses: actions/upload-artifact@v7
         with:
-          name: deb-${{ matrix.suffix }}-${{ strategy.job-index }}
+          name: deb-${{ matrix.suffix }}-${{ matrix.arch }}
           path: dist/*.deb
           if-no-files-found: error
 
